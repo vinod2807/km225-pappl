@@ -1,0 +1,28 @@
+[Unit]
+Description=Konica Minolta bizhub 206/225i PAPPL printer application (vendor 245igdi)
+After=network.target avahi-daemon.service
+Wants=network.target avahi-daemon.service
+
+[Service]
+Type=simple
+User=km225
+Group=km225
+SupplementaryGroups=lp
+Environment=HOME=/var/lib/km225-pappl
+Environment=KM225_FILTER=/var/lib/km225-pappl/driver/Filters/245igdirf
+Environment=KM225_PPD=/var/lib/km225-pappl/cache/driver.ppd
+Environment=KM225_DRIVER_DIR=/var/lib/km225-pappl/driver
+Environment=KONICA_LISTEN=localhost
+ExecStart=/var/lib/km225-pappl/bin/km225-pappl server -o server-port=8002
+StateDirectory=km225-pappl
+StateDirectoryMode=0755
+RuntimeDirectory=km225-pappl
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

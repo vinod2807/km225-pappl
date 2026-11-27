@@ -1,5 +1,8 @@
 # km225-pappl
 
+Development history, problems encountered and their fixes are documented in
+[ISSUES-AND-FIXES.md](ISSUES-AND-FIXES.md).
+
 A small, independent PAPPL printer application for the Konica Minolta bizhub
 205i/225i/245i (and the 206, which speaks the same 245igdi GDI dialect). It uses
 the vendor `245igdirf` filter from the official `BH225iGDILinux_201MU` driver
